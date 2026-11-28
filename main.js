@@ -1,250 +1,167 @@
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+// Grab the parts of the page we need
 const header = document.querySelector(".header");
-const menuToggle = document.querySelector(".menu-toggle");
+const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector(".nav");
-const navLinks = [...document.querySelectorAll(".nav__link")];
-const indicator = document.querySelector(".nav__indicator");
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("section");
+const revealItems = document.querySelectorAll(".reveal");
+const backToTop = document.querySelector(".back-to-top");
+const heroTitle = document.querySelector(".hero-title");
+const form = document.querySelector(".contact-form");
+const formStatus = document.querySelector(".form-status");
 
-function splitTitle() {
-  const title = document.querySelector("[data-split]");
-  if (!title || reduceMotion) return;
 
-  const text = title.textContent.trim();
-  title.setAttribute("aria-label", text);
-  title.textContent = "";
+// 1. Split the big name into letters so each one can slide in
+const name = heroTitle.textContent;
+heroTitle.textContent = "";
+heroTitle.setAttribute("aria-label", name);
 
-  let i = 0;
-  text.split(" ").forEach((word, index) => {
-    const wordSpan = document.createElement("span");
-    wordSpan.className = "word";
-    wordSpan.setAttribute("aria-hidden", "true");
+for (let i = 0; i < name.length; i++) {
+  const letter = document.createElement("span");
+  letter.classList.add("letter");
+  letter.setAttribute("aria-hidden", "true");
 
-    for (const letter of word) {
-      const charSpan = document.createElement("span");
-      charSpan.className = "char";
-      charSpan.textContent = letter;
-      charSpan.style.setProperty("--i", i++);
-      wordSpan.append(charSpan);
-    }
-
-    if (index > 0) title.append(" ");
-    title.append(wordSpan);
-  });
-}
-
-function setupMenu() {
-  const setOpen = (open) => {
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.querySelector(".menu-toggle__text").textContent = open ? "Close" : "Menu";
-    document.body.classList.toggle("menu-open", open);
-  };
-
-  menuToggle.addEventListener("click", () => {
-    setOpen(menuToggle.getAttribute("aria-expanded") !== "true");
-  });
-
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
-      setOpen(false);
-      menuToggle.focus();
-    }
-  });
-
-  window.matchMedia("(min-width: 48em)").addEventListener("change", () => setOpen(false));
-}
-
-function setupHeaderOnScroll() {
-  let lastY = window.scrollY;
-
-  const update = () => {
-    const y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 10);
-
-    const goingDown = y > lastY;
-    const menuOpen = document.body.classList.contains("menu-open");
-    header.classList.toggle("is-hidden", goingDown && y > 400 && !menuOpen);
-
-    lastY = y;
-  };
-
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}
-
-function moveIndicator(link) {
-  if (!link) {
-    nav.style.setProperty("--indicator-opacity", 0);
-    return;
-  }
-  nav.style.setProperty("--indicator-x", `${link.offsetLeft}px`);
-  nav.style.setProperty("--indicator-width", `${link.offsetWidth}px`);
-  nav.style.setProperty("--indicator-opacity", 1);
-}
-
-function setupActiveNav() {
-  const sections = navLinks
-    .map((link) => document.querySelector(link.hash))
-    .filter(Boolean);
-
-  const setActive = (id) => {
-    let activeLink = null;
-    navLinks.forEach((link) => {
-      const isActive = link.hash === `#${id}`;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "true");
-        activeLink = link;
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-    moveIndicator(activeLink);
-  };
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  sections.forEach((section) => observer.observe(section));
-
-  const hero = document.querySelector(".hero");
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) setActive(null);
-  }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
-
-  window.addEventListener("resize", () => moveIndicator(navLinks.find((l) => l.classList.contains("is-active"))));
-}
-
-function setupReveal() {
-  const items = document.querySelectorAll("[data-reveal]");
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    items.forEach((item) => item.classList.add("is-visible"));
-    return;
+  if (name[i] === " ") {
+    letter.innerHTML = "&nbsp;";
+  } else {
+    letter.textContent = name[i];
   }
 
-  document.querySelectorAll(".hero [data-reveal]").forEach((item, index) => {
-    item.style.setProperty("--delay", `${450 + index * 120}ms`);
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const appearing = entries.filter((entry) => entry.isIntersecting);
-      appearing.forEach((entry, index) => {
-        const item = entry.target;
-        if (!item.closest(".hero")) item.style.setProperty("--delay", `${index * 90}ms`);
-        item.classList.add("is-visible");
-        observer.unobserve(item);
-      });
-    },
-    { rootMargin: "0px 0px -10% 0px" }
-  );
-
-  items.forEach((item) => observer.observe(item));
+  letter.style.animationDelay = i * 0.04 + "s";
+  heroTitle.appendChild(letter);
 }
 
-function setupParallax() {
-  const image = document.querySelector("[data-parallax]");
-  if (!image || reduceMotion) return;
 
-  let ticking = false;
-  const update = () => {
-    const rect = image.parentElement.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight) {
-      const progress = rect.top / window.innerHeight;
-      image.style.setProperty("--parallax", `${progress * -4}%`);
-    }
-    ticking = false;
-  };
+// 2. Open and close the menu on phones
+menuButton.addEventListener("click", function () {
+  nav.classList.toggle("open");
 
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      requestAnimationFrame(update);
-      ticking = true;
-    }
-  }, { passive: true });
-  update();
-}
-
-function setupContactForm() {
-  const form = document.querySelector(".contact-form");
-  if (!form) return;
-
-  const status = form.querySelector(".contact-form__status");
-  const label = form.querySelector(".button__label");
-
-  const showStatus = (message, type) => {
-    status.textContent = message;
-    status.className = `contact-form__status ${type ? `is-${type}` : ""}`;
-  };
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (form.action.includes("example.com")) {
-      showStatus("This form isn't connected yet. Put your email address in the form's action in index.html.", "error");
-      return;
-    }
-
-    form.classList.add("is-sending");
-    label.textContent = "Sending";
-    showStatus("");
-
-    try {
-      const response = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const result = await response.json().catch(() => ({}));
-
-      if (!response.ok || String(result.success) !== "true") throw new Error(result.message);
-
-      form.reset();
-      showStatus("Thanks! Your message was sent. I'll get back to you soon.", "success");
-    } catch (error) {
-      const email = form.action.split("/").pop();
-      showStatus(`Something went wrong sending that. You can email me directly at ${email}.`, "error");
-    } finally {
-      form.classList.remove("is-sending");
-      label.textContent = "Send message";
-    }
-  });
-}
-
-function setupBackToTop() {
-  const button = document.querySelector(".to-top");
-  const hero = document.querySelector(".hero");
-  new IntersectionObserver(([entry]) => {
-    button.classList.toggle("is-visible", !entry.isIntersecting);
-  }).observe(hero);
-}
-
-function setYear() {
-  document.querySelectorAll("[data-year]").forEach((el) => {
-    el.textContent = new Date().getFullYear();
-  });
-}
-
-splitTitle();
-setupMenu();
-setupHeaderOnScroll();
-setupActiveNav();
-setupReveal();
-setupParallax();
-setupContactForm();
-setupBackToTop();
-setYear();
-
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
+  if (nav.classList.contains("open")) {
+    menuButton.textContent = "Close";
+    menuButton.setAttribute("aria-expanded", "true");
+  } else {
+    menuButton.textContent = "Menu";
+    menuButton.setAttribute("aria-expanded", "false");
+  }
 });
+
+// Close the menu after clicking a link
+navLinks.forEach(function (link) {
+  link.addEventListener("click", function () {
+    nav.classList.remove("open");
+    menuButton.textContent = "Menu";
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+
+// 3. Hide things at first so they can fade in later
+revealItems.forEach(function (item) {
+  item.classList.add("hidden");
+});
+
+
+// 4. Everything that happens when you scroll
+let lastScroll = 0;
+
+function onScroll() {
+  const scroll = window.scrollY;
+
+  // Add a line under the header once you scroll
+  if (scroll > 10) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+
+  // Hide the header when scrolling down, show it when scrolling up
+  if (scroll > lastScroll && scroll > 400 && !nav.classList.contains("open")) {
+    header.classList.add("hide");
+  } else {
+    header.classList.remove("hide");
+  }
+  lastScroll = scroll;
+
+  // Fade in items when they come onto the screen
+  revealItems.forEach(function (item) {
+    const itemTop = item.getBoundingClientRect().top;
+    if (itemTop < window.innerHeight - 80) {
+      item.classList.remove("hidden");
+    }
+  });
+
+  // Underline the menu link for the section you're looking at
+  let currentSection = "";
+  sections.forEach(function (section) {
+    if (scroll >= section.offsetTop - 200) {
+      currentSection = section.id;
+    }
+  });
+
+  navLinks.forEach(function (link) {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + currentSection) {
+      link.classList.add("active");
+    }
+  });
+
+  // Show the back to top button after scrolling down a bit
+  if (scroll > 600) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
+}
+
+window.addEventListener("scroll", onScroll);
+onScroll();
+
+
+// 5. Send the contact form without leaving the page
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  if (form.action.includes("example.com")) {
+    formStatus.textContent = "This form isn't set up yet. Put your email in the form in index.html.";
+    return;
+  }
+
+  const button = form.querySelector("button");
+  button.textContent = "Sending...";
+
+  const message = {
+    name: document.querySelector("#name").value,
+    email: document.querySelector("#email").value,
+    message: document.querySelector("#message").value,
+    _subject: "New message from your portfolio",
+  };
+
+  // formsubmit.co/your@email.com becomes formsubmit.co/ajax/your@email.com
+  const url = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify(message),
+    });
+
+    if (response.ok) {
+      formStatus.textContent = "Thanks! Your message was sent.";
+      form.reset();
+    } else {
+      formStatus.textContent = "Something went wrong. Please try emailing me instead.";
+    }
+  } catch (error) {
+    formStatus.textContent = "Something went wrong. Please try emailing me instead.";
+  }
+
+  button.textContent = "Send message";
+});
+
+
+// 6. Put the current year in the footer
+document.querySelector("#year").textContent = new Date().getFullYear();

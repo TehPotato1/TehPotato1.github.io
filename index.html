@@ -1,275 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[Your Name] | Portfolio</title>
   <meta name="description" content="[Your Name]'s portfolio: projects, skills, and how to get in touch.">
-  <link rel="canonical" href="https://www.sterilecompoundingconsultants.com/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="[Your Name] | Portfolio">
-  <meta property="og:description" content="Projects, skills, and how to get in touch.">
-  <meta property="og:url" content="https://www.sterilecompoundingconsultants.com/">
-  <meta property="og:image" content="https://www.sterilecompoundingconsultants.com/assets/images/social-preview.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="style.css">
-
-  <script>document.documentElement.classList.add("js");</script>
   <script src="main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Header -->
   <header class="header">
-    <div class="container header__inner">
-      <a class="header__logo" href="#top">[Your Name]</a>
+    <div class="container header-inner">
+      <a href="#home" class="logo">[Your Name]</a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">
-        <span class="menu-toggle__text">Menu</span>
-        <span class="menu-toggle__icon" aria-hidden="true"></span>
-      </button>
+      <button class="menu-button" aria-expanded="false">Menu</button>
 
-      <nav class="nav" id="nav" aria-label="Main">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="#about">About</a></li>
-          <li><a class="nav__link" href="#projects">Projects</a></li>
-          <li><a class="nav__link" href="#skills">Skills</a></li>
-          <li><a class="nav__link" href="#contact">Contact</a></li>
-        </ul>
-        <span class="nav__indicator" aria-hidden="true"></span>
+      <nav class="nav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main>
 
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 class="hero__title" id="hero-title" data-split>[Your Name]</h1>
+  <!-- Home -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1 class="hero-title">[Your Name]</h1>
 
-        <div class="hero__grid">
-          <div class="hero__text">
-            <p class="hero__tagline" data-reveal>[A short line about what you make or what you're into]</p>
-            <p class="hero__intro" data-reveal>[One or two sentences introducing yourself: who you are and what you like building.]</p>
-            <div class="hero__actions" data-reveal>
-              <a class="button button--solid" href="#projects">See my work</a>
-              <a class="button" href="#contact">Contact me</a>
-            </div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-tagline">[A short line about what you make or what you're into]</p>
+          <p class="hero-intro">[One or two sentences introducing yourself: who you are and what you like building.]</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="button button-solid">See my work</a>
+            <a href="#contact" class="button">Contact me</a>
           </div>
+        </div>
 
-          <div class="hero__photo" data-reveal>
-            <img src="assets/images/placeholder-portrait.svg" alt="[Describe your photo]" width="800" height="1000" fetchpriority="high" data-parallax>
+        <img class="hero-photo" src="assets/images/placeholder-portrait.svg" alt="[Describe your photo]">
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section section-grey" id="about">
+    <div class="container two-columns">
+      <h2 class="section-title reveal">About me</h2>
+
+      <div class="about-text">
+        <p class="big-text reveal">[Introduce yourself in a few sentences. What are you into, and what got you started?]</p>
+        <p class="reveal">[What do you enjoy making or learning? What are you proud of?]</p>
+        <p class="reveal">[Something about you outside of all that: hobbies, interests, what you're working toward.]</p>
+
+        <div class="facts reveal">
+          <div>
+            <p class="fact-label">Based in</p>
+            <p>[City, State]</p>
+          </div>
+          <div>
+            <p class="fact-label">Interests</p>
+            <p>[A few interests]</p>
+          </div>
+          <div>
+            <p class="fact-label">Currently learning</p>
+            <p>[Something you're learning]</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- About -->
-    <section class="section section--tint" id="about" aria-labelledby="about-title">
-      <div class="container split">
-        <h2 class="section__title" id="about-title" data-reveal>About me</h2>
-
-        <div class="about">
-          <p class="lead" data-reveal>[Introduce yourself in a few sentences. What are you into, and what got you started?]</p>
-          <p data-reveal>[What do you enjoy making or learning? What are you proud of?]</p>
-          <p data-reveal>[Something about you outside of all that: hobbies, interests, what you're working toward.]</p>
-
-          <dl class="facts" data-reveal>
-            <div>
-              <dt>Based in</dt>
-              <dd>[City, State]</dd>
-            </div>
-            <div>
-              <dt>Interests</dt>
-              <dd>[A few interests]</dd>
-            </div>
-            <div>
-              <dt>Currently learning</dt>
-              <dd>[Something you're learning]</dd>
-            </div>
-          </dl>
-        </div>
+  <!-- Projects -->
+  <section class="section section-dark" id="projects">
+    <div class="container">
+      <div class="projects-header">
+        <h2 class="section-title reveal">Projects</h2>
+        <p class="projects-intro reveal">[A sentence about the kind of things you make.]</p>
       </div>
-    </section>
 
-    <!-- Projects -->
-    <section class="section section--bold" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section__header">
-          <h2 class="section__title" id="projects-title" data-reveal>Projects</h2>
-          <p class="section__intro" data-reveal>[A sentence about the kind of things you make.]</p>
-        </div>
+      <div class="projects-grid">
 
-        <div class="projects">
-          <article class="project" data-reveal>
-            <a class="project__image" href="#" tabindex="-1" aria-hidden="true">
-              <img src="assets/images/placeholder-project.svg" alt="" width="900" height="600" loading="lazy">
-            </a>
-            <div class="project__top">
-              <h3 class="project__title"><a href="#">[Project name]</a></h3>
-              <span class="project__year">[Year]</span>
-            </div>
-            <p>[What it is, what you did, and how it turned out.]</p>
-            <ul class="tags">
-              <li>[Tool]</li>
-              <li>[Tool]</li>
-              <li>[Tool]</li>
-            </ul>
-            <p class="project__links">
-              <a href="#">View project</a>
-              <a href="#">Source code</a>
-            </p>
-          </article>
-
-          <article class="project" data-reveal>
-            <a class="project__image" href="#" tabindex="-1" aria-hidden="true">
-              <img src="assets/images/placeholder-project.svg" alt="" width="900" height="600" loading="lazy">
-            </a>
-            <div class="project__top">
-              <h3 class="project__title"><a href="#">[Project name]</a></h3>
-              <span class="project__year">[Year]</span>
-            </div>
-            <p>[What it is, what you did, and how it turned out.]</p>
-            <ul class="tags">
-              <li>[Tool]</li>
-              <li>[Tool]</li>
-            </ul>
-            <p class="project__links">
-              <a href="#">View project</a>
-              <a href="#">Source code</a>
-            </p>
-          </article>
-
-          <article class="project" data-reveal>
-            <a class="project__image" href="#" tabindex="-1" aria-hidden="true">
-              <img src="assets/images/placeholder-project.svg" alt="" width="900" height="600" loading="lazy">
-            </a>
-            <div class="project__top">
-              <h3 class="project__title"><a href="#">[Project name]</a></h3>
-              <span class="project__year">[Year]</span>
-            </div>
-            <p>[What it is, what you did, and how it turned out.]</p>
-            <ul class="tags">
-              <li>[Tool]</li>
-              <li>[Tool]</li>
-            </ul>
-            <p class="project__links">
-              <a href="#">View project</a>
-            </p>
-          </article>
-
-          <article class="project" data-reveal>
-            <a class="project__image" href="#" tabindex="-1" aria-hidden="true">
-              <img src="assets/images/placeholder-project.svg" alt="" width="900" height="600" loading="lazy">
-            </a>
-            <div class="project__top">
-              <h3 class="project__title"><a href="#">[Project name]</a></h3>
-              <span class="project__year">[Year]</span>
-            </div>
-            <p>[What it is, what you did, and how it turned out.]</p>
-            <ul class="tags">
-              <li>[Tool]</li>
-            </ul>
-            <p class="project__links">
-              <a href="#">View project</a>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container split">
-        <h2 class="section__title" id="skills-title" data-reveal>Skills</h2>
-
-        <div class="skills">
-          <div class="skill-group" data-reveal>
-            <h3>Good at</h3>
-            <ul>
-              <li>[Skill]</li>
-              <li>[Skill]</li>
-              <li>[Skill]</li>
-              <li>[Skill]</li>
-            </ul>
+        <div class="project reveal">
+          <img class="project-image" src="assets/images/placeholder-project.svg" alt="[Describe the image]">
+          <div class="project-top">
+            <h3>[Project name]</h3>
+            <span class="project-year">[Year]</span>
           </div>
-          <div class="skill-group" data-reveal>
-            <h3>Tools I use</h3>
-            <ul>
-              <li>[Tool]</li>
-              <li>[Tool]</li>
-              <li>[Tool]</li>
-            </ul>
+          <p>[What it is, what you did, and how it turned out.]</p>
+          <div class="tags">
+            <span class="tag">[Tool]</span>
+            <span class="tag">[Tool]</span>
+            <span class="tag">[Tool]</span>
           </div>
-          <div class="skill-group" data-reveal>
-            <h3>Learning now</h3>
-            <ul>
-              <li>[Topic]</li>
-              <li>[Topic]</li>
-            </ul>
+          <div class="project-links">
+            <a href="#" target="_blank">View project</a>
+            <a href="#" target="_blank">Source code</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Contact -->
-    <section class="section section--bold" id="contact" aria-labelledby="contact-title">
-      <div class="container contact">
-        <div class="contact__info">
-          <h2 class="section__title" id="contact-title" data-reveal>Let’s talk</h2>
-          <p class="lead" data-reveal>[A sentence inviting people to reach out: questions, ideas, or just to say hi.]</p>
-          <a class="contact__email" href="mailto:you@example.com" data-reveal>you@example.com</a>
-          <ul class="socials" data-reveal>
-            <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/your-username" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <div class="project reveal">
+          <img class="project-image" src="assets/images/placeholder-project.svg" alt="[Describe the image]">
+          <div class="project-top">
+            <h3>[Project name]</h3>
+            <span class="project-year">[Year]</span>
+          </div>
+          <p>[What it is, what you did, and how it turned out.]</p>
+          <div class="tags">
+            <span class="tag">[Tool]</span>
+            <span class="tag">[Tool]</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank">View project</a>
+            <a href="#" target="_blank">Source code</a>
+          </div>
+        </div>
+
+        <div class="project reveal">
+          <img class="project-image" src="assets/images/placeholder-project.svg" alt="[Describe the image]">
+          <div class="project-top">
+            <h3>[Project name]</h3>
+            <span class="project-year">[Year]</span>
+          </div>
+          <p>[What it is, what you did, and how it turned out.]</p>
+          <div class="tags">
+            <span class="tag">[Tool]</span>
+            <span class="tag">[Tool]</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank">View project</a>
+          </div>
+        </div>
+
+        <div class="project reveal">
+          <img class="project-image" src="assets/images/placeholder-project.svg" alt="[Describe the image]">
+          <div class="project-top">
+            <h3>[Project name]</h3>
+            <span class="project-year">[Year]</span>
+          </div>
+          <p>[What it is, what you did, and how it turned out.]</p>
+          <div class="tags">
+            <span class="tag">[Tool]</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank">View project</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="container two-columns">
+      <h2 class="section-title reveal">Skills</h2>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Good at</h3>
+          <ul>
+            <li>[Skill]</li>
+            <li>[Skill]</li>
+            <li>[Skill]</li>
+            <li>[Skill]</li>
           </ul>
         </div>
 
-        <form class="contact-form" action="https://formsubmit.co/you@example.com" method="POST" data-reveal>
-          <input type="hidden" name="_subject" value="New message from your portfolio">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" class="contact-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="skill-group reveal">
+          <h3>Tools I use</h3>
+          <ul>
+            <li>[Tool]</li>
+            <li>[Tool]</li>
+            <li>[Tool]</li>
+          </ul>
+        </div>
 
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-          </div>
-
-          <button class="button button--solid" type="submit">
-            <span class="button__label">Send message</span>
-          </button>
-          <p class="contact-form__status" role="status" aria-live="polite"></p>
-        </form>
+        <div class="skill-group reveal">
+          <h3>Learning now</h3>
+          <ul>
+            <li>[Topic]</li>
+            <li>[Topic]</li>
+          </ul>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section-dark" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title reveal">Let’s talk</h2>
+        <p class="big-text reveal">[A sentence inviting people to reach out: questions, ideas, or just to say hi.]</p>
+        <a class="contact-email reveal" href="mailto:you@example.com">you@example.com</a>
+
+        <div class="socials reveal">
+          <a href="https://github.com/your-username" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+          <a href="https://www.instagram.com/your-username" target="_blank">Instagram</a>
+        </div>
+      </div>
+
+      <!-- Put your email after formsubmit.co/ to get messages -->
+      <form class="contact-form reveal" action="https://formsubmit.co/you@example.com" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit" class="button button-solid">Send message</button>
+        <p class="form-status"></p>
+      </form>
+    </div>
+  </section>
 
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__name">[Your Name]</p>
-      <p>© <span data-year>2026</span></p>
-      <a href="#top">Back to top</a>
+    <div class="container footer-inner">
+      <p class="footer-name">[Your Name]</p>
+      <p>© <span id="year">2026</span></p>
+      <a href="#home">Back to top</a>
     </div>
-    <a class="to-top" href="#top" aria-label="Back to top">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-    </a>
+    <a href="#home" class="back-to-top" aria-label="Back to top">↑</a>
   </footer>
 
 </body>
