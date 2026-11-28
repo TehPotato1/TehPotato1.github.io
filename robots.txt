@@ -1,5 +1,3 @@
-# Tells search engines they may index the whole site.
-# If your web address changes, update the line below too.
 User-agent: *
 Allow: /
 
