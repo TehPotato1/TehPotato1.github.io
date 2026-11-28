@@ -11,8 +11,8 @@ www.sterilecompoundingconsultants.com within a minute or two.
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole page: every word, link, and image is written here |
-| `assets/css/style.css` | How everything looks: colors, fonts, spacing, layout |
-| `assets/js/main.js` | What moves or reacts: menu, animations, contact form |
+| `style.css` | How everything looks: colors, fonts, spacing, layout |
+| `main.js` | What moves or reacts: menu, animations, contact form |
 | `assets/images/` | Your photo, project images, the tab icon |
 | `assets/fonts/` | The two fonts (Marcellus and PT Serif), stored locally |
 | `404.html` | The "page not found" page |
