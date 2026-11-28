@@ -1,0 +1,87 @@
+/* ==========================================================================
+   SETTINGS.CSS: THE DESIGN CONTROL PANEL
+
+   Change the look of the whole site from here. Each line starting with --
+   is a setting (a "CSS variable") that the other style files use. Change a
+   value once and it updates everywhere.
+
+   Colors use hex codes (#RRGGBB). Pick new ones with any online "color
+   picker", or in VS Code by hovering over a color and clicking the swatch.
+   ========================================================================== */
+
+
+/* ---- Fonts ---------------------------------------------------------------
+   Headings use Marcellus, an elegant classical serif.
+   Body text uses PT Serif, a sturdy serif that reads well on screens.
+   Both are stored in assets/fonts/, so no outside services are involved.
+   To swap a font: add its .woff2 file to assets/fonts/, copy one of the
+   @font-face blocks below, point it at the new file, and change
+   --font-heading or --font-body.                                         */
+@font-face {
+  font-family: "Marcellus";
+  src: url("../fonts/marcellus-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/pt-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/pt-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/pt-serif-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+:root {
+  /* ---- Colors ------------------------------------------------------------ */
+  --white: #FFFFFF;          /* "light" sections */
+  --tint: #F1F4F4;           /* "tint" sections: soft grey-green */
+  --ink: #111D2B;            /* main text: deep navy */
+  --muted: #586473;          /* dates, labels, secondary text */
+  --rule: #D8DEE2;           /* thin divider lines */
+  --accent: #1F6E78;         /* links and highlights: deep teal */
+
+  --bold-bg: #0D2B36;        /* "bold" sections: deep petrol blue */
+  --bold-ink: #EEF3F3;       /* text on bold sections */
+  --bold-muted: #9DB5BB;     /* secondary text on bold sections */
+  --bold-rule: #24485399;    /* dividers on bold sections */
+  --bold-accent: #8CD2D8;    /* links on bold sections */
+
+  --placeholder: #FFE58A;    /* highlight behind [placeholders] */
+
+  /* ---- Typography -------------------------------------------------------- */
+  --font-heading: "Marcellus", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "PT Serif", Georgia, "Times New Roman", serif;
+
+  --size-small: 0.9375rem;                             /* 15px: dates, tags */
+  --size-body: 1.125rem;                               /* 18px: paragraphs */
+  --size-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* intro paragraphs */
+  --size-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); /* job titles, project names */
+  --size-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);  /* section headings */
+  --size-hero: clamp(3rem, 1.4rem + 7vw, 8.5rem);      /* your name */
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --page-width: 78rem;       /* widest the content gets (about 1250px) */
+  --page-gutter: clamp(1.25rem, 5vw, 4rem); /* space at the page edges */
+  --text-width: 40rem;       /* comfortable reading width for paragraphs */
+  --section-space: clamp(5rem, 11vw, 9rem); /* padding above/below sections */
+  --header-height: 4.5rem;
+  --radius: 2px;             /* corner rounding for buttons and images */
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}

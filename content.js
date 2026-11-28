@@ -2,67 +2,66 @@
    CONTENT.JS: ALL OF YOUR PERSONAL INFORMATION LIVES HERE
    ==========================================================================
 
-   This is the main file you edit. Everything on the website (your name,
-   jobs, projects, links) is pulled from this one file. You never need to
-   touch the HTML to change what the site says.
+   This is the main file you edit. Everything the website says (your name,
+   jobs, projects, links) comes from this one file. You never need to touch
+   the HTML to change the words on the site.
 
    HOW TO EDIT
    - Replace anything inside [square brackets] with your own text.
-     Anything still in [brackets] shows up with a yellow highlight on the
-     site, so you can see what you haven't filled in yet.
+     While you preview the site on your own computer, anything still in
+     [brackets] gets a yellow highlight, so you can see what's left.
+     (The highlight never shows on the live website.)
    - Keep the quotes "like this" around text.
    - Keep the comma after each item. A missing comma is the most common
-     reason the page goes blank. If that happens, press F12 in your
-     browser, open the "Console" tab, and it tells you which line is wrong.
-   - To ADD an entry (a job, project, etc.), copy one whole { ... } block,
+     reason the page goes blank. If that happens, the page tells you, and
+     pressing F12 → "Console" shows the exact line number.
+   - To ADD an entry (a job, project, etc.), copy one whole { ... }, block,
      paste it below the last one, and edit it.
-   - To REMOVE an entry, delete its whole { ... } block (including the comma).
-   - To HIDE a whole section, remove its name from the "sections" list below.
-
-   When everything is filled in, set showPlaceholderHints to false.
+   - To REMOVE an entry, delete its whole { ... }, block.
+   - To HIDE a whole section, delete its line from the "sections" list.
    ========================================================================== */
 
 window.SITE = {
 
-  /* ---- Turn the yellow "fill this in" highlights on or off ---------------- */
+  /* ---- Yellow "fill this in" highlights (only on your own computer) ------ */
   showPlaceholderHints: true,
 
-  /* ---- Which sections appear, and in what order ---------------------------
-     Remove a name to hide that section. Reorder names to reorder the page
-     (and the navigation menu). Available names:
-     "about", "experience", "education", "projects", "skills",
-     "achievements", "resume", "contact"                                       */
+  /* ---- Which sections appear, their order, and their background ----------
+     Reorder the lines to reorder the page (the menu follows automatically).
+     Delete a line to hide that section.
+     theme options:
+       "light" = white background
+       "tint"  = soft grey background
+       "bold"  = dark background with light text                            */
   sections: [
-    "about",
-    "experience",
-    "education",
-    "projects",
-    "skills",
-    "achievements",
-    "resume",
-    "contact",
+    { name: "about", theme: "light" },
+    { name: "experience", theme: "tint" },
+    { name: "education", theme: "light" },
+    { name: "projects", theme: "bold" },
+    { name: "skills", theme: "light" },
+    { name: "achievements", theme: "tint" },
+    { name: "resume", theme: "light" },
+    { name: "contact", theme: "bold" },
   ],
 
   /* ---- Top of the page ----------------------------------------------------- */
   profile: {
-    // Your name is split in two so it can be set over two big lines.
-    firstName: "[First]",
-    lastName: "[Last name]",
+    name: "[Your Name]",
     role: "[Your role or professional title]",
     // One or two sentences: what you do and who you do it for.
     statement:
-      "[A one- or two-sentence summary of what you do, the kind of work you care about, and who you do it for.]",
+      "[A one- or two-sentence introduction: what you do, the kind of work you care about, and who you do it for.]",
     location: "[City, State]",
-    // e.g. "Open to new roles", "Not currently looking". Leave "" to hide.
+    // e.g. "Open to new opportunities". Leave "" to hide it.
     status: "[Your current availability]",
-    // Optional photo: put the image in assets/images/ and write its path,
-    // e.g. "assets/images/portrait.jpg". Leave "" for no photo.
-    photo: "",
+    // Your photo: put an image in assets/images/ and write its file name
+    // here, e.g. "assets/images/me.jpg". A tall (portrait) photo works best.
+    photo: "assets/images/placeholder-portrait.svg",
     photoAlt: "[Short description of your photo]",
   },
 
   /* ---- About me ------------------------------------------------------------
-     Each item in the list is a paragraph. Add or remove as many as you like. */
+     Each item in the list is one paragraph. Add or remove as many as you like. */
   about: [
     "[Introduce yourself in a few sentences. What do you do today, and how did you get here?]",
     "[What are you best at? What kind of problems do you like working on?]",
@@ -70,8 +69,7 @@ window.SITE = {
   ],
 
   /* ---- Experience (newest first) -------------------------------------------
-     Copy a { ... } block to add another job. "highlights" is a list of
-     bullet points; leave it as [] for none. "link" is optional.            */
+     "highlights" are bullet points; use [] for none. "link" is optional.   */
   experience: [
     {
       role: "[Job title]",
@@ -93,9 +91,7 @@ window.SITE = {
       start: "[Start year]",
       end: "[End year]",
       summary: "[One sentence on what the role involved.]",
-      highlights: [
-        "[A specific thing you did or achieved]",
-      ],
+      highlights: ["[A specific thing you did or achieved]"],
       link: "",
     },
   ],
@@ -103,62 +99,67 @@ window.SITE = {
   /* ---- Education (newest first) -------------------------------------------- */
   education: [
     {
-      degree: "[Degree or program, e.g. B.S. in ...]",
+      degree: "[Degree or program]",
       school: "[School or university]",
       location: "[City, State]",
       start: "[Start year]",
       end: "[End year]",
-      details: "[Optional: honors, focus area, thesis, or relevant activities. Leave \"\" to hide.]",
+      details: "[Optional: honors, focus area, or activities. Use \"\" to hide.]",
     },
   ],
 
   /* ---- Projects ------------------------------------------------------------
-     "image" is optional: put a picture in assets/images/ and write its path.
-     "link" is where the project title points (a website, GitHub repo, PDF).
-     "tags" is a short list of tools, topics, or skills used.               */
+     image: put a picture in assets/images/ and write its path (a wide,
+            landscape image works best). Use "" for no image.
+     link:  where the project points (website, GitHub, PDF). "" for none.  */
   projects: [
     {
       title: "[Project name]",
       year: "[Year]",
-      description:
-        "[Two or three sentences: what the project is, what you did, and the result.]",
+      description: "[Two or three sentences: what the project is, what you did, and the result.]",
       tags: ["[Tool or topic]", "[Tool or topic]", "[Tool or topic]"],
+      image: "assets/images/placeholder-project.svg",
+      imageAlt: "",
       link: "",
       linkLabel: "View project",
-      image: "",
-      imageAlt: "",
     },
     {
       title: "[Project name]",
       year: "[Year]",
-      description:
-        "[Two or three sentences: what the project is, what you did, and the result.]",
+      description: "[Two or three sentences: what the project is, what you did, and the result.]",
       tags: ["[Tool or topic]", "[Tool or topic]"],
+      image: "assets/images/placeholder-project.svg",
+      imageAlt: "",
       link: "",
       linkLabel: "View project",
-      image: "",
-      imageAlt: "",
     },
     {
       title: "[Project name]",
       year: "[Year]",
-      description:
-        "[Two or three sentences: what the project is, what you did, and the result.]",
+      description: "[Two or three sentences: what the project is, what you did, and the result.]",
       tags: ["[Tool or topic]"],
+      image: "assets/images/placeholder-project.svg",
+      imageAlt: "",
       link: "",
       linkLabel: "View project",
-      image: "",
+    },
+    {
+      title: "[Project name]",
+      year: "[Year]",
+      description: "[Two or three sentences: what the project is, what you did, and the result.]",
+      tags: ["[Tool or topic]"],
+      image: "assets/images/placeholder-project.svg",
       imageAlt: "",
+      link: "",
+      linkLabel: "View project",
     },
   ],
 
-  /* ---- Skills --------------------------------------------------------------
-     Group your skills however makes sense for your field. Add or remove
-     groups freely.                                                          */
+  /* ---- Skills: group them however makes sense for your field --------------- */
   skills: [
-    { group: "[Skill group, e.g. Core expertise]", items: ["[Skill]", "[Skill]", "[Skill]", "[Skill]"] },
-    { group: "[Skill group, e.g. Tools]", items: ["[Skill]", "[Skill]", "[Skill]"] },
-    { group: "[Skill group, e.g. Languages]", items: ["[Skill]", "[Skill]"] },
+    { group: "[Skill group]", items: ["[Skill]", "[Skill]", "[Skill]", "[Skill]"] },
+    { group: "[Skill group]", items: ["[Skill]", "[Skill]", "[Skill]"] },
+    { group: "[Skill group]", items: ["[Skill]", "[Skill]"] },
   ],
 
   /* ---- Achievements and certifications (newest first) ----------------------
@@ -175,37 +176,37 @@ window.SITE = {
       title: "[Certification or award name]",
       issuer: "[Issuing organization]",
       year: "[Year]",
-      description: "[Optional one-line description. Leave \"\" to hide.]",
+      description: "[Optional one-line description. Use \"\" to hide.]",
       link: "",
     },
   ],
 
   /* ---- Résumé --------------------------------------------------------------
-     Replace assets/resume/resume.pdf with your own PDF (keep the same file
-     name, or change "file" below to match the new name).                   */
+     Replace assets/resume/resume.pdf with your own PDF (same file name).   */
   resume: {
     file: "assets/resume/resume.pdf",
     updated: "[Month Year]",
-    summary:
-      "[One sentence inviting people to download your résumé, e.g. what it covers.]",
+    summary: "[One sentence inviting people to download your résumé.]",
   },
 
   /* ---- Contact -------------------------------------------------------------
-     Only add contact details you're comfortable making public.
-     Leave phone as "" to hide it (recommended).                            */
+     Only list contact details you're happy to make public.
+     formEndpoint: optional. To get a contact form that emails you, make a
+     free form at https://formspree.io, then paste its address here, e.g.
+     "https://formspree.io/f/abcdwxyz". Leave "" to hide the form.         */
   contact: {
+    heading: "Let’s talk",
     intro: "[A sentence about what you'd like people to contact you about.]",
     email: "you@example.com",
     phone: "",
+    formEndpoint: "",
   },
 
   /* ---- Professional and social links ---------------------------------------
-     Shown in the Contact section and the footer. Delete any you don't use;
-     add more by copying a line. Links must start with https://             */
+     Shown in the Contact section and the footer. Links must start with
+     https:// . Delete any you don't use; copy a line to add more.         */
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/your-profile" },
     { label: "GitHub", url: "https://github.com/your-username" },
-    // { label: "Google Scholar", url: "https://scholar.google.com/..." },
-    // { label: "ORCID", url: "https://orcid.org/..." },
   ],
 };

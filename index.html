@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <!--
-  INDEX.HTML: page skeleton and search-engine (SEO) settings.
+  INDEX.HTML: the page skeleton.
 
-  You rarely need to edit this file. All the visible text comes from
-  content.js. The only things to change here are the lines marked
-  "EDIT ME" in <head>: they control how the site looks in Google
-  results and when the link is shared on LinkedIn, iMessage, etc.
+  You rarely need to edit this file. The words on the page come from
+  content.js, and each section is built by its own file in
+  assets/js/sections/.
+
+  The only lines to change here are marked "EDIT ME" in <head>. They control
+  how the site appears in Google results and in link previews (LinkedIn,
+  iMessage, Slack, etc.).
 -->
 <html lang="en">
 <head>
@@ -14,42 +17,59 @@
 
   <!-- EDIT ME: browser tab title and Google result title -->
   <title>[Your Name] | [Your role or title]</title>
-  <!-- EDIT ME: 1–2 sentence summary shown under your name in Google -->
+  <!-- EDIT ME: 1–2 sentences shown under your name in Google -->
   <meta name="description" content="[Your Name] is a [role] based in [City]. Experience, projects, skills, and contact information.">
-  <meta name="author" content="[Your Name]">
 
-  <!-- EDIT ME: your website address (keep the trailing slash) -->
-  <link rel="canonical" href="https://www.example.com/">
+  <!-- EDIT ME if your web address changes (keep the slash at the end) -->
+  <link rel="canonical" href="https://www.sterilecompoundingconsultants.com/">
 
-  <!-- Link previews (LinkedIn, Facebook, iMessage, Slack). EDIT ME -->
+  <!-- Link previews. EDIT ME: title and description -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="[Your Name] | [Your role or title]">
   <meta property="og:description" content="Experience, projects, skills, and contact information.">
-  <meta property="og:url" content="https://www.example.com/">
-  <meta property="og:image" content="https://www.example.com/assets/images/social-preview.png">
+  <meta property="og:url" content="https://www.sterilecompoundingconsultants.com/">
+  <meta property="og:image" content="https://www.sterilecompoundingconsultants.com/assets/images/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#EEF1F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111A23" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 
-  <!-- Load the font early so text doesn't jump when it arrives -->
-  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Fonts load early so the text doesn't jump when they arrive -->
+  <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Your content first, then the code that puts it on the page -->
+  <!-- Styles: design settings first, then the rest (see each file's top) -->
+  <link rel="stylesheet" href="assets/css/settings.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- Scripts run in this order: your content, shared helpers, one file per
+       section, then app.js, which puts everything on the page.
+       To add a new section, add its file here before app.js. -->
   <script src="content.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/helpers.js" defer></script>
+  <script src="assets/js/sections/hero.js" defer></script>
+  <script src="assets/js/sections/about.js" defer></script>
+  <script src="assets/js/sections/experience.js" defer></script>
+  <script src="assets/js/sections/education.js" defer></script>
+  <script src="assets/js/sections/projects.js" defer></script>
+  <script src="assets/js/sections/skills.js" defer></script>
+  <script src="assets/js/sections/achievements.js" defer></script>
+  <script src="assets/js/sections/resume.js" defer></script>
+  <script src="assets/js/sections/contact.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Header: your name on the left, menu on the right -->
   <header class="site-header" id="top">
     <div class="site-header__inner">
-      <a class="site-header__name" href="#top" data-fill="fullName">Portfolio</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle__label">Menu</span>
-        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      <a class="site-header__name" href="#top" data-fill="name">Portfolio</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-button__label">Menu</span>
+        <span class="menu-button__icon" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul class="site-nav__list" data-render="nav"></ul>
@@ -57,15 +77,16 @@
     </div>
   </header>
 
-  <!-- Shown only while content.js still has [placeholders] in it -->
-  <aside class="placeholder-banner" data-render="placeholder-banner" aria-label="Template notice" hidden></aside>
-
   <main id="main">
-    <section class="hero" aria-labelledby="hero-name" data-render="hero"></section>
+    <!-- Everything inside main is built from content.js by app.js -->
+    <div data-render="hero"></div>
     <div data-render="sections"></div>
   </main>
 
   <footer class="site-footer" data-render="footer"></footer>
+
+  <!-- Only appears on your own computer while [placeholders] are left -->
+  <aside class="placeholder-banner" data-render="placeholder-banner" aria-label="Template notice" hidden></aside>
 
   <noscript>
     <p class="noscript">This site needs JavaScript turned on to show its content.</p>
