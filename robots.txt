@@ -1,0 +1,6 @@
+# Tells search engines they may index the whole site.
+# EDIT ME: change the address below to your site's address.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.example.com/sitemap.xml

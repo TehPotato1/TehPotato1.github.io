@@ -1,28 +1,74 @@
 <!DOCTYPE html>
+<!--
+  INDEX.HTML: page skeleton and search-engine (SEO) settings.
+
+  You rarely need to edit this file. All the visible text comes from
+  content.js. The only things to change here are the lines marked
+  "EDIT ME" in <head>: they control how the site looks in Google
+  results and when the link is shared on LinkedIn, iMessage, etc.
+-->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sterile Compounding Consultants</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT ME: browser tab title and Google result title -->
+  <title>[Your Name] | [Your role or title]</title>
+  <!-- EDIT ME: 1–2 sentence summary shown under your name in Google -->
+  <meta name="description" content="[Your Name] is a [role] based in [City]. Experience, projects, skills, and contact information.">
+  <meta name="author" content="[Your Name]">
+
+  <!-- EDIT ME: your website address (keep the trailing slash) -->
+  <link rel="canonical" href="https://www.example.com/">
+
+  <!-- Link previews (LinkedIn, Facebook, iMessage, Slack). EDIT ME -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="[Your Name] | [Your role or title]">
+  <meta property="og:description" content="Experience, projects, skills, and contact information.">
+  <meta property="og:url" content="https://www.example.com/">
+  <meta property="og:image" content="https://www.example.com/assets/images/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#EEF1F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111A23" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Load the font early so text doesn't jump when it arrives -->
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Your content first, then the code that puts it on the page -->
+  <script src="content.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1><a href="/">Calinfusion</a></h1>
-    <nav>
-      <a href="/about/">About</a>
-      <a href="/process/">Proccess</a>
-      <a href="/services/">Services</a>
-      <a href="/case-studies/">Case studies</a>
-      <a href="/faqs/">Faq</a>
-      <a href="/contact/">Contact us</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="site-header__name" href="#top" data-fill="fullName">Portfolio</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__label">Menu</span>
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list" data-render="nav"></ul>
+      </nav>
+    </div>
   </header>
-  <main>
-    <h2>Sterile Compounding Consultants</h2>
-      <img src="/images/home+page.png" alt="Home Page">
-      <p>Welcome to Sterile Compounding Consultants, your trusted partner in ensuring the highest standards of safety, quality, and compliance in compounding operations. Whether you need to upgrade existing IV rooms, design a new sterile compounding facility, or improve your compliance with regulatory standards, our team of experts is here to guide you every step of the way. With years of experience and a commitment to excellence, we deliver tailored solutions that enhance operational efficiency and patient safety. Discover the difference we can make in your compounding practices. <a href="/contact/">Contact us</a> today to learn more.</p>
+
+  <!-- Shown only while content.js still has [placeholders] in it -->
+  <aside class="placeholder-banner" data-render="placeholder-banner" aria-label="Template notice" hidden></aside>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-name" data-render="hero"></section>
+    <div data-render="sections"></div>
   </main>
-  <footer></footer>
+
+  <footer class="site-footer" data-render="footer"></footer>
+
+  <noscript>
+    <p class="noscript">This site needs JavaScript turned on to show its content.</p>
+  </noscript>
 </body>
 </html>

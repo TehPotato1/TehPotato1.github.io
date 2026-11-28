@@ -1,0 +1,8 @@
+# Files that should never be uploaded to GitHub
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.env
+.env.*
+*.log
